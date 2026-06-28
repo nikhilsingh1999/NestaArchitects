@@ -5,30 +5,20 @@ import { motion } from "framer-motion";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-// Sections
+// Cinematic Walkthrough & Premium Sections
 import IntroSequence from "@/sections/IntroSequence";
-import HeroSection from "@/sections/HeroSection";
-import PhilosophySection from "@/sections/PhilosophySection";
-import WalkthroughSection from "@/sections/WalkthroughSection";
-import FeaturedProjects from "@/sections/FeaturedProjects";
-import KitchenPortfolio from "@/sections/KitchenPortfolio";
-import RoomExplorer from "@/sections/RoomExplorer";
-import MaterialExperience from "@/sections/MaterialExperience";
-import BeforeAfterTransformation from "@/sections/BeforeAfterTransformation";
-import ServicesExperience from "@/sections/ServicesExperience";
-import ProcessJourney from "@/sections/ProcessJourney";
-import AIInteriorStudio from "@/sections/AIInteriorStudio";
-import KitchenConfigurator from "@/sections/KitchenConfigurator";
-import WardrobeFurnitureSection from "@/sections/WardrobeFurnitureSection";
+import CinematicWalkthrough from "@/sections/CinematicWalkthrough";
+import ProjectsSection from "@/sections/ProjectsSection";
+import WhyChooseUsSection from "@/sections/WhyChooseUsSection";
+import ServicesSection from "@/sections/ServicesSection";
 import TestimonialsSection from "@/sections/TestimonialsSection";
-import RecognitionSection from "@/sections/RecognitionSection";
-import ConsultationSection from "@/sections/ConsultationSection";
+import ContactSection from "@/sections/ContactSection";
 
 export default function Home() {
   const [introFinished, setIntroFinished] = useState(false);
   const cursorRef = useRef<HTMLDivElement>(null);
 
-  // Custom cursor movement listener
+  // Custom cursor movement listener for desktop
   useEffect(() => {
     if (!introFinished) return;
 
@@ -61,17 +51,17 @@ export default function Home() {
 
   return (
     <>
-      {/* Cinematic 3D Intro Sequence */}
+      {/* Cinematic 3D Intro preloader */}
       {!introFinished && (
         <IntroSequence onComplete={() => setIntroFinished(true)} />
       )}
 
-      {/* Main Website Content */}
+      {/* Main Premium Website Content */}
       {introFinished && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
           className="relative min-h-screen bg-background"
         >
           {/* Custom Cursor (Hidden on touch devices) */}
@@ -83,22 +73,15 @@ export default function Home() {
           <Navbar />
           
           <main>
-            <HeroSection />
-            <PhilosophySection />
-            <WalkthroughSection />
-            <FeaturedProjects />
-            <KitchenPortfolio />
-            <RoomExplorer />
-            <MaterialExperience />
-            <BeforeAfterTransformation />
-            <ServicesExperience />
-            <ProcessJourney />
-            <AIInteriorStudio />
-            <KitchenConfigurator />
-            <WardrobeFurnitureSection />
+            {/* Cinematic Scroll walkthrough */}
+            <CinematicWalkthrough />
+
+            {/* Traditional Web Sections */}
+            <ProjectsSection />
+            <WhyChooseUsSection />
+            <ServicesSection />
             <TestimonialsSection />
-            <RecognitionSection />
-            <ConsultationSection />
+            <ContactSection />
           </main>
 
           <Footer />
@@ -107,3 +90,4 @@ export default function Home() {
     </>
   );
 }
+
